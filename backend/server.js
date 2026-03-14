@@ -1,3 +1,4 @@
+require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const exerciseRoutes = require("./routes/exercises");
@@ -18,17 +19,18 @@ app.use(cors());
 app.use(express.json());  
 
 const authRoutes = require("./routes/auth");
+const authMiddleware = require("./middleware/authMiddleware");
 
 app.use("/api/auth", authRoutes);
-app.use("/api/exercises", exerciseRoutes);
-app.use("/api/workouts", workoutRoutes);
-app.use("/api/workout-logs", workoutLogRoutes);
-app.use("/api/progress", progressRoutes);
-app.use("/api/recommendations", recommendationRoutes);
-app.use("/api/nutrition", nutritionRoutes);
-app.use("/api/suggestion", suggestionRoutes);
-app.use("/api/strength", strengthRoutes);
-app.use("/api/program", programRoutes);
+app.use("/api/exercises", authMiddleware, exerciseRoutes);
+app.use("/api/workouts", authMiddleware, workoutRoutes);
+app.use("/api/workout-logs", authMiddleware, workoutLogRoutes);
+app.use("/api/progress", authMiddleware, progressRoutes);
+app.use("/api/recommendations", authMiddleware, recommendationRoutes);
+app.use("/api/nutrition", authMiddleware, nutritionRoutes);
+app.use("/api/suggestion", authMiddleware, suggestionRoutes);
+app.use("/api/strength", authMiddleware, strengthRoutes);
+app.use("/api/program", authMiddleware, programRoutes);
 
 app.listen(5000, () => {
   console.log("Server running on port 5000");

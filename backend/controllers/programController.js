@@ -1,12 +1,10 @@
-exports.generateProgram = (req, res) => {
+exports.generateProgram = async (req, res) => {
+  try {
+    const goal = req.query.goal;
 
-  const goal = req.query.goal;
-
-  if (!goal) {
-    return res.status(400).json({
-      message: "goal diperlukan"
-    });
-  }
+    if (!goal) {
+      return res.status(400).json({ message: "goal diperlukan" });
+    }
 
   let program;
 
@@ -90,6 +88,9 @@ exports.generateProgram = (req, res) => {
 
   }
 
-  res.json(program);
-
+    res.json(program);
+  } catch (err) {
+    console.error("generateProgram Error:", err.message);
+    res.status(500).json({ message: "Internal server error" });
+  }
 };
